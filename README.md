@@ -7,7 +7,6 @@ Tienda web enfocada en **CDs coleccionables de música** en Chile, con carrito p
 mundo-cd-chile/
 ├── index.html          # Tienda pública con SEO para Chile, catálogo y carrito a WhatsApp
 ├── admin/index.html    # Panel de gestión en /admin, protegido con login de Supabase
-├── admin.html          # Redirección de /admin.html hacia /admin
 ├── css/
 │   └── styles.css      # Estilos compartidos (Branding Style Mundo CD Chile)
 ├── js/
