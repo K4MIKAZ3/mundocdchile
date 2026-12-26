@@ -4,11 +4,13 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Panel Admin — Mundo CD Chile</title>
+  <title>Panel admin: Mundo CD Chile</title>
+  <meta name="description" content="Ingreso privado para publicar CDs y configurar WhatsApp e Instagram de Mundo CD Chile." />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../css/styles.css?v=11" />
+  <link rel="stylesheet" href="../css/styles.css?v=13" />
 </head>
 <body>
   <header class="topbar">
@@ -22,20 +24,20 @@
       </a>
       <div class="header-actions">
         <a href="../index.html" class="btn">Ver tienda</a>
-        <button id="logout-btn" class="btn btn-danger" style="display:none;">Cerrar sesión</button>
+        <button id="logout-btn" class="btn btn-danger logout-btn">Cerrar sesión</button>
       </div>
     </div>
   </header>
 
   <main class="container admin-main">
-    <div id="config-warning" class="panel" style="display:none; border-color:#f59e0b;">
+    <div id="config-warning" class="panel config-warning">
       <strong>Supabase aún no está configurado.</strong> Abre <code>js/config.js</code> y pega tu <code>SUPABASE_URL</code> y <code>SUPABASE_ANON_KEY</code>.
     </div>
 
-    <section id="login-panel" class="panel" style="max-width:440px; margin: 40px auto;">
-      <h2 style="margin-top:0; font-family:'Space Grotesk',sans-serif;">Ingreso Administrador</h2>
+    <section id="login-panel" class="panel login-panel">
+      <h2 class="admin-title">Ingreso Administrador</h2>
       <p class="muted">Accede con el correo autorizado en la tabla <code>admin_users</code> de Supabase.</p>
-      <form id="login-form" style="display:flex; flex-direction:column; gap:12px;">
+      <form id="login-form" class="login-form">
         <label class="settings-field" for="login-email">
           <span>Correo electrónico</span>
           <input id="login-email" class="input" type="email" name="email" autocomplete="username" placeholder="Correo electrónico" required />
@@ -45,13 +47,13 @@
           <input id="login-password" class="input" type="password" name="password" autocomplete="current-password" placeholder="Contraseña" required />
         </label>
         <button type="submit" class="btn btn-primary">Ingresar</button>
-        <p id="login-error" style="color:#fda4af; margin:0;"></p>
+        <p id="login-error" class="login-error"></p>
       </form>
     </section>
 
-    <section id="admin-app" style="display:none;">
+    <section id="admin-app" class="admin-app">
       <div class="panel">
-        <h2 style="margin-top:0; font-family:'Space Grotesk',sans-serif;">Configuración de la tienda</h2>
+        <h2 class="admin-title">Configuración de la tienda</h2>
         <form id="settings-form" class="settings-form">
           <label class="settings-field">
             <span>WhatsApp</span>
@@ -61,13 +63,13 @@
             <span>Usuario de Instagram</span>
             <input id="ig-username" class="input" placeholder="Usuario sin @" autocomplete="off" />
           </label>
-          <button type="submit" class="btn btn-primary" style="width:auto;">Guardar configuración</button>
+          <button type="submit" class="btn btn-primary save-settings">Guardar configuración</button>
           <span id="settings-status" class="muted"></span>
         </form>
       </div>
 
       <div class="panel">
-        <h2 style="margin-top:0; font-family:'Space Grotesk',sans-serif;">Publicar nuevo CD</h2>
+        <h2 class="admin-title">Publicar nuevo CD</h2>
         <form id="product-form" class="form-grid">
           <input id="p-title" class="input" placeholder="Nombre del álbum" required />
           <input id="p-artist" class="input" placeholder="Artista / Banda" required />
@@ -85,11 +87,11 @@
           <input id="p-desc" class="input" placeholder="Descripción corta (estado, booklet, sellado...)" />
           <button type="submit" class="btn btn-primary">Crear CD</button>
         </form>
-        <p id="product-status" class="muted" style="margin-bottom:0;"></p>
+        <p id="product-status" class="muted product-status"></p>
       </div>
 
       <div class="panel">
-        <h2 style="margin-top:0; font-family:'Space Grotesk',sans-serif;">Catálogo publicado</h2>
+        <h2 class="admin-title">Catálogo publicado</h2>
         <div class="table-wrap">
           <table>
             <thead>
@@ -109,6 +111,6 @@
     </section>
   </main>
 
-  <script type="module" src="../js/admin.js?v=11"></script>
+  <script type="module" src="../js/admin.js?v=12"></script>
 </body>
 </html>

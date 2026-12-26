@@ -220,7 +220,7 @@ function renderCart() {
         </label>
         <div class="cart-item-info">
           <strong>${escapeHtml(item.title)}</strong>
-          <div class="muted">${escapeHtml(item.artist)} · ${formatClp(unit)} c/u</div>
+          <div class="muted">${escapeHtml(item.artist)}, ${formatClp(unit)} c/u</div>
         </div>
         <div class="qty-box">
           <button type="button" data-dec="${id}" aria-label="Quitar una unidad">-</button>
@@ -236,6 +236,16 @@ function syncSearch(value, source) {
   if (source !== "desktop") searchInput.value = value;
   if (source !== "mobile") searchInputMobile.value = value;
   renderCatalog();
+}
+
+const heroScene = document.querySelector(".hero-escena");
+const heroPause = document.getElementById("hero-pause");
+if (heroScene && heroPause) {
+  heroPause.addEventListener("click", () => {
+    const paused = heroScene.classList.toggle("is-paused");
+    heroPause.setAttribute("aria-pressed", paused ? "true" : "false");
+    heroPause.textContent = paused ? "Reanudar animación" : "Pausar animación";
+  });
 }
 
 document.getElementById("open-cart-btn").addEventListener("click", () => cartBackdrop.classList.add("open"));

@@ -1,6 +1,8 @@
+/* Hallmark · v2.0.0 · built: the project · redesign: polish · genre: atmospheric · theme: brand Mundo CD Chile */
+/* Hallmark · pre-emit critique: P3 H4 E3 S4 R4 V3 · weakest: E, scene colours now read from the shared tokens */
 .hero-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   align-items: center;
   gap: 12px 28px;
 }
@@ -8,14 +10,11 @@
 .hero-copy { position: relative; z-index: 1; }
 
 .hero-escena {
-  --oro: #ffc247;
-  --naranja: #ff9d0a;
   position: relative;
   width: 100%;
   max-width: 620px;
   aspect-ratio: 1;
   margin-left: auto;
-  pointer-events: none;
 }
 
 .hero-escena .escena {
@@ -68,7 +67,7 @@
   position: absolute;
   aspect-ratio: 1;
   animation: hero-flotar 6s ease-in-out infinite;
-  filter: drop-shadow(0 8px 14px #0008);
+  filter: drop-shadow(0 8px 14px var(--cd-drop));
 }
 .hero-escena .cd i {
   display: block;
@@ -77,20 +76,20 @@
   border-radius: 50%;
   animation: hero-vuelta linear infinite;
   background:
-    radial-gradient(circle, transparent 0 7%, #eee 7.5% 9%, #5a4630 10% 15%, #bbb 16% 18%, transparent 19%),
-    repeating-radial-gradient(circle, transparent 0 2px, #ffffff14 3px),
-    conic-gradient(#e8e8ee, #ffb3d9, #fff6a8, #a8ffd8, #a9c8ff, #e8e8ee 33%, #8d8f99, #e8e8ee 50%, #ffc7a0, #fffbc0, #b0f0ff, #d4b8ff, #e8e8ee 83%, #8d8f99, #e8e8ee);
-  -webkit-mask: radial-gradient(circle closest-side, transparent 0 7%, #000 7.5%);
-  mask: radial-gradient(circle closest-side, transparent 0 7%, #000 7.5%);
+    radial-gradient(circle, transparent 0 7%, var(--cd-hub) 7.5% 9%, var(--cd-hub-ring) 10% 15%, var(--cd-hub-edge) 16% 18%, transparent 19%),
+    repeating-radial-gradient(circle, transparent 0 2px, var(--cd-groove) 3px),
+    conic-gradient(var(--cd-silver), var(--cd-gold), var(--cd-warm), var(--cd-cream), var(--cd-silver) 33%, var(--cd-steel), var(--cd-silver) 50%, var(--cd-warm), var(--cd-gold), var(--cd-cream), var(--cd-silver) 83%, var(--cd-steel), var(--cd-silver));
+  -webkit-mask: radial-gradient(circle closest-side, transparent 0 7%, var(--cd-mask) 7.5%);
+  mask: radial-gradient(circle closest-side, transparent 0 7%, var(--cd-mask) 7.5%);
 }
 
 .hero-escena .caja {
   position: absolute;
   aspect-ratio: 1.1;
-  border: 2px solid #ffffff55;
+  border: 2px solid var(--caja-line);
   border-left-width: 12px;
   border-radius: 6px;
-  background: linear-gradient(135deg, #ffffff30, #111a 45%, #ffffff18);
+  background: linear-gradient(135deg, var(--caja-fill-a), var(--caja-fill-b) 45%, var(--caja-fill-c));
   transform: rotate(var(--r));
   animation: hero-caja 7s ease-in-out infinite;
 }
@@ -99,7 +98,7 @@
   position: absolute;
   inset: 12%;
   border-radius: 50%;
-  border: 2px solid #ffffff40;
+  border: 2px solid var(--caja-disc);
 }
 
 @keyframes hero-girar { to { transform: translateX(-820px); } }
@@ -116,9 +115,14 @@
   to { transform: scaleY(1); }
 }
 
+.hero-escena.is-paused *,
+.hero-escena.is-paused *::after {
+  animation-play-state: paused;
+}
+
 @media (max-width: 900px) {
   .hero-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .hero-escena {
     max-width: 460px;
